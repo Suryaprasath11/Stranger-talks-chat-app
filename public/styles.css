@@ -82,7 +82,7 @@ body {
   border-radius: 14px;
   background: var(--bg-soft);
   overflow: hidden;
-  min-height: 290px;
+  height: clamp(250px, 33vh, 340px);
 }
 
 .video-label {
@@ -299,12 +299,11 @@ body.dark-theme .chat-input-row input::placeholder {
   }
 
   .video-card {
-    min-height: 220px;
+    height: clamp(210px, 32vh, 280px);
   }
 
   video {
-    aspect-ratio: 16 / 9;
-    height: auto;
+    height: 100%;
   }
 
   .chat-log {
@@ -317,3 +316,6 @@ body.dark-theme .chat-input-row input::placeholder {
     min-height: auto;
   }
 }
+
+
+
