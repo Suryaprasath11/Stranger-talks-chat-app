@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Video Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <h1>StrangerCam</h1>
+        <div class="topbar-actions">
+          <button id="themeBtn" class="btn">Dark Mode</button>
+          <div id="status" class="status-badge">Idle</div>
+        </div>
+      </header>
+
+      <section class="main-layout">
+        <div class="video-stack">
+          <article class="video-card">
+            <div class="video-label">You</div>
+            <video id="localVideo" autoplay muted playsinline></video>
+            <div class="video-placeholder" id="localPlaceholder">Camera off</div>
+          </article>
+          <article class="video-card">
+            <div class="video-label">Stranger</div>
+            <video id="remoteVideo" autoplay playsinline></video>
+            <div class="video-placeholder" id="remotePlaceholder">No one connected yet</div>
+          </article>
+        </div>
+
+        <div class="side-panel">
+          <section class="controls-card">
+            <h2>Controls</h2>
+            <div class="control-row">
+              <button id="startBtn" class="btn btn-primary">Start</button>
+              <button id="nextBtn" class="btn">Next</button>
+              <button id="stopBtn" class="btn btn-danger">Stop</button>
+              <button id="muteBtn" class="btn">Mute</button>
+              <button id="cameraBtn" class="btn">Hide Cam</button>
+            </div>
+          </section>
+
+          <section class="chat-wrap">
+            <div id="chat" class="chat-log"></div>
+            <form id="chatForm" class="chat-input-row">
+              <input id="msg" placeholder="Type a message..." maxlength="300" autocomplete="off" />
+              <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
